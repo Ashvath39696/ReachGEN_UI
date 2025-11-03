@@ -1,0 +1,103 @@
+Prompt for Replit / v0 (Production-Grade UI)
+
+Title: “ReachGen — AI-Powered Marketer & Evaluation Dashboard”
+
+Prompt:
+
+Create a production-grade, responsive React + Tailwind UI for a project called ReachGen that connects to the following FastAPI endpoints:
+
+POST /run_marketer_graph — Runs the marketer LLM graph and returns results (high/medium/low priority companies, company URLs, and summaries).
+
+GET /evaluation/traces — Fetches all traces.
+
+GET /evaluation/categories — Fetches available categories.
+
+GET /evaluation/traces-by-category/{category} — Fetches traces by category.
+
+POST /evaluation/update-category — Updates a trace’s category.
+
+POST /evaluation/update-evaluation — Updates evaluation status and comment.
+
+🔷 Design Requirements
+
+Use Next.js + TypeScript + Tailwind or React + Vite (modern stack).
+
+The theme should look enterprise-ready, with a clean layout, subtle gradients, cards, and rounded corners.
+
+Add top navigation bar with:
+
+Project title: “ReachGen” (logo + title on left)
+
+Buttons: “Home”, “Run Agents”, “Evaluation UI”
+
+🏠 Page 1: Home (Landing)
+
+Header: “ReachGen — AI-Powered Prospect Intelligence”
+
+Short description paragraph about the project (e.g., ReachGen automates market research and proposal generation using LLM agents.)
+
+Button: “Start Demo” → navigates to Agents page.
+
+Optional: Include simple animation or Lottie JSON (like robot analyzing data).
+
+🤖 Page 2: Agents (Marketer Graph)
+
+Title: “Run Marketer Graph”
+
+Form for user to input product details:
+
+Product name
+
+Description
+
+Features (comma separated)
+
+Competitor companies
+
+When submitted, call /run_marketer_graph (POST JSON payload) and show loading spinner while waiting.
+
+Display returned results in a table or card grid:
+
+Company Name
+
+Priority (High / Medium / Low with colored badges)
+
+Company URL (clickable link)
+
+Add “View Evaluation UI” button at top-right linking to Evaluation page.
+
+🧾 Page 3: Evaluation UI
+
+Title: “Langfuse Trace Evaluator”
+
+Buttons:
+
+Fetch All Traces → calls /evaluation/traces
+
+Fetch by Category → dropdown or text field to input category, calls /evaluation/traces-by-category/{category}
+
+Display results in a scrollable data table with columns:
+
+Trace ID
+
+Name
+
+Timestamp
+
+Input (collapsible JSON preview)
+
+Output (collapsible JSON preview)
+
+Category (editable dropdown from /evaluation/categories)
+
+Evaluation Status (dropdown: Correct / Wrong / Pending)
+
+Evaluation Comment (editable text box)
+
+“Save” button → calls update endpoints
+
+Add success/error toasts for actions.
+
+Include a filter bar for categories and status.
+
+Responsive layout with cards on mobile.
